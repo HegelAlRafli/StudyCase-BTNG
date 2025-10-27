@@ -88,17 +88,13 @@ class _LoginState extends State<Login> {
                 decoration: InputDecoration(
                   labelText: "Password",
                   labelStyle: const TextStyle(color: Colors.black87),
-                  floatingLabelStyle: const TextStyle(color: Colors.red),
-                  helperText: _showHelperText
-                      ? "Password must be at least 8 characters long"
-                      : null,
-                  helperStyle: const TextStyle(color: Colors.red, fontSize: 12),
+
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Colors.red),
+                    borderSide: const BorderSide(color: Colors.black),
                   ),
                 ),
               ),
@@ -245,4 +241,3 @@ class _LoginState extends State<Login> {
     );
   }
 }
-

@@ -1,8 +1,40 @@
 import 'package:flutter/material.dart';
 
-class HomePages extends StatelessWidget {
+class HomePages extends StatefulWidget {
   const HomePages({Key? key}) : super(key: key);
 
+  @override
+  State<HomePages> createState() => _HomePagesState();
+}
+
+class _HomePagesState extends State<HomePages> {
+  List product = [
+    {
+      "name": "Air Presto",
+      "price": 20.99,
+      "rating": 4.5,
+      "location": "East Cost",
+    },
+    {
+      "name": "Air Max 97",
+      "price": 20.99,
+      "rating": 4.5,
+      "location": "South North 43",
+    },
+    {
+      "name": "React Presto",
+      "price": 25.99,
+      "rating": 4.5,
+      "location": "North Gate 755",
+    },
+    {"name": "KD13 EP", "price": 22.99, "rating": 4.5, "location": "Ecma 1213"},
+    {
+      "name": "Air Max 97",
+      "price": 20.99,
+      "rating": 4.5,
+      "location": "South North 43",
+    },
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -145,58 +177,126 @@ class HomePages extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    // Product Grid
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: ProductCard(
-                                  name: 'Air Max 97',
-                                  price: '\$20.99',
-                                  imageUrl: 'assets/Air Max 97.png',
-                                  backgroundColor: Colors.grey.shade200,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: ProductCard(
-                                  name: 'React Presto',
-                                  price: '\$25.99',
-                                  imageUrl: 'assets/React Presto.png',
-                                  backgroundColor: Colors.grey.shade200,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: ProductCard(
-                                  name: 'Nike Free Run',
-                                  price: '\$22.99',
-                                  imageUrl: 'assets/Air Max 98.png',
-                                  backgroundColor: Colors.grey.shade200,
-                                ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: ProductCard(
-                                  name: 'Air Max 270',
-                                  price: '\$28.99',
-                                  imageUrl: 'assets/KD13 EP.png',
-                                  backgroundColor: Colors.grey.shade200,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                    GridView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2, // number of items in each row
+                        mainAxisSpacing: 16.0, // spacing between rows
+                        crossAxisSpacing: 16.0, // spacing between columns
+                        childAspectRatio: 0.75,
                       ),
+                      padding: EdgeInsets.all(8.0), // padding around the grid
+                      itemCount: product.length, // total number of items
+                      itemBuilder: (context, index) {
+                        return Container(
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Color(0xFFEFEFEF), // color of grid items
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Image.asset(
+                                'assets/product/${product[index]['name']}.png',
+                              ),
+                              SizedBox(height: 26),
+                              Text(
+                                product[index]['name'],
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    product[index]['price'].toString(),
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  Container(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 3,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(6),
+                                      border: Border.all(
+                                        color: Color(0xFF374957),
+                                      ),
+                                    ),
+                                    child: Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 16,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        );
+                      },
                     ),
 
+                    // Product Grid
+                    // Padding(
+                    //   padding: const EdgeInsets.symmetric(horizontal: 16),
+                    //   child: Column(
+                    //     children: [
+                    //       Row(
+                    //         children: [
+                    //           Expanded(
+                    //             child: ProductCard(
+                    //               name: 'Air Max 97',
+                    //               price: '\$20.99',
+                    //               imageUrl: 'assets/Air Max 97.png',
+                    //               backgroundColor: Colors.grey.shade200,
+                    //             ),
+                    //           ),
+                    //           const SizedBox(width: 16),
+                    //           Expanded(
+                    //             child: ProductCard(
+                    //               name: 'React Presto',
+                    //               price: '\$25.99',
+                    //               imageUrl: 'assets/React Presto.png',
+                    //               backgroundColor: Colors.grey.shade200,
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //       const SizedBox(height: 16),
+                    //       Row(
+                    //         children: [
+                    //           Expanded(
+                    //             child: ProductCard(
+                    //               name: 'Nike Free Run',
+                    //               price: '\$22.99',
+                    //               imageUrl: 'assets/Air Max 98.png',
+                    //               backgroundColor: Colors.grey.shade200,
+                    //             ),
+                    //           ),
+                    //           const SizedBox(width: 16),
+                    //           Expanded(
+                    //             child: ProductCard(
+                    //               name: 'Air Max 270',
+                    //               price: '\$28.99',
+                    //               imageUrl: 'assets/KD13 EP.png',
+                    //               backgroundColor: Colors.grey.shade200,
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                     const SizedBox(height: 20),
                   ],
                 ),
