@@ -9,27 +9,22 @@ class Register extends StatefulWidget {
 }
 
 class _RegisterState extends State<Register> {
-  final FocusNode _passwordFocus = FocusNode();
-  bool _showHelperText = false;
+  final TextEditingController _passwordController = TextEditingController();
+  bool _isPasswordVisible = false;
+  final TextEditingController _emailController = TextEditingController();
 
-  @override
-  void initState() {
-    super.initState();
-    _passwordFocus.addListener(() {
-      setState(() {
-        _showHelperText = _passwordFocus.hasFocus;
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    _passwordFocus.dispose();
-    super.dispose();
+  bool get isEmailInvalid {
+    final text = _emailController.text;
+    if (text.isEmpty) return false;
+    return !text.contains('@') || !text.contains('.');
   }
 
   @override
   Widget build(BuildContext context) {
+    final bool isPasswordShort =
+        _passwordController.text.isNotEmpty &&
+        _passwordController.text.length < 8;
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -81,55 +76,114 @@ class _RegisterState extends State<Register> {
               ),
               SizedBox(height: 15),
 
-              // Email
+              // TextField Email
               TextField(
+                controller: _emailController,
+                onChanged: (value) => setState(() {}),
                 decoration: InputDecoration(
                   labelText: "Email",
-                  labelStyle: const TextStyle(color: Colors.black87),
+                  labelStyle: TextStyle(
+                    color: isEmailInvalid ? Colors.red : Colors.black87,
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Colors.black),
+                    borderSide: BorderSide(
+                      color: isEmailInvalid ? Colors.red : Colors.black,
+                    ),
                   ),
                 ),
               ),
+
+              if (isEmailInvalid)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, left: 4),
+                  child: Text(
+                    "Masukkan format email yang benar (contoh: nama@email.com)",
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontSize: 12,
+                      fontFamily: 'Poppins',
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+
               SizedBox(height: 15),
 
+              SizedBox(height: 15),
               // Password
-              TextField(
-                focusNode: _passwordFocus,
-                obscureText: true,
+              TextFormField(
+                controller: _passwordController,
+                obscureText: !_isPasswordVisible,
                 decoration: InputDecoration(
                   labelText: "Password",
-                  labelStyle: const TextStyle(color: Colors.black87),
-                  floatingLabelStyle: const TextStyle(color: Colors.red),
-                  helperText: _showHelperText
-                      ? "Password must be at least 8 characters long"
-                      : null,
-                  helperStyle: const TextStyle(color: Colors.red, fontSize: 12),
+                  labelStyle: TextStyle(
+                    color:
+                        _passwordController.text.length < 8 &&
+                            _passwordController.text.isNotEmpty
+                        ? Colors.red
+                        : Colors.black87,
+                  ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(8),
-                    borderSide: const BorderSide(color: Colors.red),
+                    borderSide: BorderSide(
+                      color:
+                          _passwordController.text.length < 8 &&
+                              _passwordController.text.isNotEmpty
+                          ? Colors.red
+                          : Colors.black,
+                    ),
+                  ),
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _isPasswordVisible = !_isPasswordVisible;
+                      });
+                    },
+                    icon: Icon(
+                      _isPasswordVisible
+                          ? Icons.visibility_off
+                          : Icons.visibility,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 15),
 
+                onChanged: (value) {
+                  setState(() {}); // agar border & label update real-time
+                },
+              ),
+
+              if (isPasswordShort)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6, left: 4),
+                  child: Text(
+                    "Password tidak boleh kurang dari 8 karakter",
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontSize: 12,
+                      fontFamily: 'Poppins',
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              SizedBox(height: 100),
               // Sign Up
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const Login()),
-                    );
+                    isPasswordShort
+                        ? ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Form is valid!')),
+                          )
+                        : Null;
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.black,
@@ -220,4 +274,3 @@ class _RegisterState extends State<Register> {
     );
   }
 }
-
